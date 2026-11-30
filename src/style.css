@@ -1,0 +1,354 @@
+:root {
+  color-scheme: dark;
+  --room: #14110f;
+  --cream: #f6edd9;
+  --ink: #24190f;
+  --muted: #d9c7ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(255, 186, 110, 0.18), transparent 52%),
+    var(--room);
+  color: var(--cream);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #f0c27a;
+  outline-offset: 3px;
+}
+
+.room {
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem 0.8rem;
+}
+
+.intro {
+  padding-right: 9rem;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.intro p {
+  margin: 0.25rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(16.5rem, 22rem);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.tank-column,
+.sketchbook,
+.stage {
+  min-width: 0;
+}
+
+.tank-column {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aquarium {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.62rem 0.62rem 0.45rem;
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(180deg, rgba(255, 226, 190, 0.35), transparent 22%),
+    linear-gradient(90deg, #3f2618, #8d5b38 14%, #6a4128 48%, #8d5b38 86%, #3f2618);
+  box-shadow:
+    0 1.1rem 2.2rem rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 232, 206, 0.4);
+}
+
+.glass {
+  position: relative;
+  flex: 1;
+  min-height: 16rem;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #08344a;
+  box-shadow:
+    inset 0 0 0 3px rgba(232, 198, 146, 0.55),
+    inset 0 0 2.2rem rgba(0, 0, 0, 0.2);
+}
+
+#tank {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: none;
+}
+
+.empty {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  width: min(16rem, 80%);
+  margin: 0;
+  text-align: center;
+  color: rgba(246, 237, 217, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.2), transparent 26%, transparent 70%, rgba(255, 255, 255, 0.08)),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.16), transparent 16%);
+}
+
+.plinth {
+  height: 0.72rem;
+  margin: 0 7% -0.15rem;
+  border-radius: 0 0 0.28rem 0.28rem;
+  background: linear-gradient(#7b4e33, #3a2418);
+  box-shadow: 0 0.35rem 0 #24160f;
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  min-height: 1.2em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.sketchbook {
+  color: var(--ink);
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 0;
+  padding: 0.9rem 0.95rem 1rem;
+  overflow: auto;
+  border-radius: 0.35rem 0.9rem 0.9rem 0.35rem;
+  background:
+    linear-gradient(90deg, #e7d3b0, transparent 0.7rem),
+    linear-gradient(#fffaf0, #f3e6cc);
+  box-shadow: 0 0.85rem 1.6rem rgba(0, 0, 0, 0.35);
+}
+
+.sketchbook h2 {
+  margin: 0;
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 7;
+  max-height: 10.5rem;
+  min-width: 0;
+  border: 1px solid #e0d0b4;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background:
+    linear-gradient(#fffdf8, #f4e7cf);
+}
+
+#sketch {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.brush input {
+  width: 4.5rem;
+}
+
+.swatches {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.swatch {
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.swatch[data-color="#1b1714"] { background: #1b1714; }
+.swatch[data-color="#e15a45"] { background: #e15a45; }
+.swatch[data-color="#e2a53a"] { background: #e2a53a; }
+.swatch[data-color="#1f8a4c"] { background: #1f8a4c; }
+.swatch[data-color="#1d6f8a"] { background: #1d6f8a; }
+.swatch[data-color="#7b4b9a"] { background: #7b4b9a; }
+
+.swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #fffaf0,
+    0 0 0 4px #24190f;
+}
+
+.brush {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #5c4632;
+  font-size: 0.92rem;
+}
+
+#eraser,
+#undo,
+#clear,
+.roster button {
+  border: 1px solid #c9b69a;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.28rem 0.7rem;
+}
+
+#eraser[aria-pressed="true"] {
+  background: #24190f;
+  color: #f6edd9;
+  border-color: #24190f;
+}
+
+#release {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  background: #0f6e78;
+  color: white;
+  font-weight: 700;
+}
+
+#release:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.roster-title {
+  font-size: 1.05rem;
+}
+
+.roster {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  max-height: 6.5rem;
+  overflow: auto;
+}
+
+.roster li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.roster img {
+  width: 4.6rem;
+  height: 2.5rem;
+  object-fit: contain;
+  border-radius: 0.3rem;
+  background: rgba(14, 77, 102, 0.08);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 860px) {
+  .room {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    min-height: 100svh;
+  }
+
+  .intro {
+    padding-right: 7.5rem;
+  }
+
+  .stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .glass {
+    min-height: 18rem;
+  }
+
+  .paper {
+    max-height: 12rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12), transparent 18%);
+  }
+}

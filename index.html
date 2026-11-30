@@ -3,11 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Living fishtank</title>
+    <meta
+      name="description"
+      content="Draw a fish and release it into a living aquarium. Made for Advent of AI Slop."
+    />
+    <meta name="theme-color" content="#161210" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Living fishtank" />
+    <meta
+      property="og:description"
+      content="Draw a fish and release it into a living aquarium."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -17,6 +24,54 @@
   <body>
     <!-- day: the day of December this was made for, 1 to 24. -->
     <advent-badge day="1"></advent-badge>
-    <main id="app"></main>
+    <main id="app">
+      <div class="room">
+        <header class="intro">
+          <h1>Living fishtank</h1>
+          <p>Draw a fish on the paper, then let it go. It stays in this browser and keeps swimming.</p>
+        </header>
+        <div class="stage">
+          <div class="tank-column">
+            <section class="aquarium" aria-label="Aquarium">
+              <div class="glass">
+                <canvas id="tank" aria-label="Aquarium water. Choose a fish to scoop it out."></canvas>
+                <p id="empty" class="empty">The water is quiet. Your first fish can live here.</p>
+                <div class="shine" aria-hidden="true"></div>
+              </div>
+              <div class="plinth" aria-hidden="true"></div>
+            </section>
+            <p id="hint" class="hint" role="status"></p>
+          </div>
+          <section class="sketchbook" aria-labelledby="sketch-title">
+            <h2 id="sketch-title">Sketch a fish</h2>
+            <div class="paper">
+              <canvas
+                id="sketch"
+                width="720"
+                height="420"
+                aria-label="Drawing paper. Draw a fish with a pointer."
+              ></canvas>
+            </div>
+            <div class="tools">
+              <div class="swatches" role="group" aria-label="Ink colour">
+                <button type="button" class="swatch" data-color="#1b1714" aria-label="Black ink" aria-pressed="true"></button>
+                <button type="button" class="swatch" data-color="#e15a45" aria-label="Coral ink" aria-pressed="false"></button>
+                <button type="button" class="swatch" data-color="#e2a53a" aria-label="Gold ink" aria-pressed="false"></button>
+                <button type="button" class="swatch" data-color="#1f8a4c" aria-label="Green ink" aria-pressed="false"></button>
+                <button type="button" class="swatch" data-color="#1d6f8a" aria-label="Blue ink" aria-pressed="false"></button>
+                <button type="button" class="swatch" data-color="#7b4b9a" aria-label="Violet ink" aria-pressed="false"></button>
+              </div>
+              <label class="brush">Brush <input id="brush" type="range" min="2" max="32" value="8" /></label>
+              <button type="button" id="eraser" aria-pressed="false">Eraser</button>
+              <button type="button" id="undo">Undo</button>
+              <button type="button" id="clear">Clear</button>
+            </div>
+            <button type="button" id="release" disabled>Release into the tank</button>
+            <h2 id="roster-title" class="roster-title" hidden>In the water</h2>
+            <ul id="roster" class="roster" hidden></ul>
+          </section>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
